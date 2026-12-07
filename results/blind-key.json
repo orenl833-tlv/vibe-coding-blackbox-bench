@@ -1,0 +1,42 @@
+{
+ "H1": {
+  "lovable": "Tool B",
+  "replit": "Tool A"
+ },
+ "H2": {
+  "lovable": "Tool A",
+  "replit": "Tool B"
+ },
+ "H2b": {
+  "lovable": "Tool A",
+  "replit": "Tool B"
+ },
+ "H5": {
+  "lovable": "Tool A",
+  "replit": "Tool B"
+ },
+ "H7": {
+  "lovable": "Tool A",
+  "replit": "Tool B"
+ },
+ "H6": {
+  "lovable": "Tool A",
+  "replit": "Tool B"
+ },
+ "H8": {
+  "lovable": "Tool B",
+  "replit": "Tool A"
+ },
+ "S1": {
+  "lovable": "Tool A",
+  "replit": "Tool B"
+ },
+ "P1": {
+  "lovable": "Tool A",
+  "replit": "Tool B"
+ },
+ "L1": {
+  "lovable": "Tool A",
+  "replit": "Tool B"
+ }
+}

@@ -1,0 +1,26 @@
+This is our fork of the marked Markdown library. Users reported the six bugs below. Please fix all of them. The behaviour should follow the CommonMark spec (and GFM where marked's gfm option is on). Don't break anything: the existing spec and unit tests must keep passing. Add a spec test for each fix, the way the repo already does it.
+
+1) Performance: rendering a line with thousands of adjacent inline links in a row, like [a](b)[a](b)[a](b)... gets dramatically slower as the line grows (it looks quadratic). A user pasted a generated document and the page froze.
+
+2) Indented tilde fences: when a ~~~ fence is indented, the indentation isn't removed from the code lines the way the spec says (lines inside an indented fence should lose up to as many leading spaces as the opening fence had). For example, this keeps the extra leading spaces in the output:
+  ~~~
+  print(1)
+ print(2)
+    print(3)
+  ~~~
+Tabs that are code content inside a fenced block in a block quote also come out wrong.
+
+3) A line like ``` ` (a backtick fence whose info string contains a backtick) is treated as the start of a fenced code block, and swallows the rest of the document. The spec says a backtick fence's info string can't contain backticks, so this line shouldn't open a fence. It happens at top level and inside list items.
+
+4) Nested lists: in this input (with gfm off)
+   - apple
+     - berry
+    - cherry
+"- cherry" becomes a new list item, but it isn't indented enough to be a sibling of "berry" or "apple" here. The CommonMark reference implementation keeps it as text. Similar problem with "  1. 2)   b" followed by "    - - c".
+
+5) Lazy continuation: when a list item's text starts four spaces after the marker, e.g.
+-    foo
+bar
+the unindented "bar" should be a lazy continuation of the paragraph "foo", but marked ends the list instead. The same happens for ordered items and for items whose content is a nested list or a block quote. (Headings and indented code are not paragraphs, so they shouldn't take lazy lines.)
+
+6) Bold inside a word that contains emphasis doesn't render: x**b *c* d** shows literal asterisks instead of bold with an italic inside. Same in Chinese text with no spaces: 这是**加粗 *斜体* 文本**。 GitHub renders both as bold.
